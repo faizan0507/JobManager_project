@@ -55,48 +55,14 @@ public class JobManager {
         System.out.println("5. Delete Job");
         System.out.println("6. Job Summary");
         System.out.println("0. Exit");
+
+        input.close();
     }
     static void addJob() {}
     static void viewJobs() {}
     static void searchJob() {}
     static void updateJob() {}
-    static void deleteJob() {
-        if (count == 0) {
-            System.out.println("No jobs available to delete.");
-            return;
-        }
-        System.out.print("Enter Job ID to delete: ");
+    static void deleteJob() {}
+    static void jobSummary() {}
 
-        if (!input.hasNextInt()) {
-            System.out.println("Please enter a valid whole number.");
-            input.nextLine();
-            return;
-        }
-
-        int requestedId = input.nextInt();
-        input.nextLine();
-
-        System.out.println("Selected Job ID: " + requestedId);
-    }
-    static void jobSummary() {
-        int pending = 0;
-        int inProgress = 0;
-        int completed = 0;
-
-        for (int i=0; i<count; i++) {
-            if ("Pending".equals(statuses[i])) {
-                pending++;
-            } else if ("In Progress".equals(statuses[i])) {
-                inProgress++;
-            } else if ("Completed".equals(statuses[i])) {
-                completed++;
-            }
-        }
-
-        System.out.println("\nJOB SUMMARY");
-        System.out.println("Total jobs: " + count);
-        System.out.println("Pending: " + pending);
-        System.out.println("In Progress: " + inProgress);
-        System.out.println("Completed: " + completed);
-        }
     }
