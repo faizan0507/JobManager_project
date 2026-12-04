@@ -9,8 +9,8 @@ public class JobSummary {
     static String[] statuses = new String[MAX];
     static int count = 0;
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        System.out.println("Job Summary");
+
     }
 }
