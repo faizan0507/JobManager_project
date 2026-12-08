@@ -1,3 +1,5 @@
+import jdk.swing.interop.SwingInterOpUtils;
+
 import java.util.Scanner;
 public class JobManager {
 
@@ -96,7 +98,9 @@ public class JobManager {
 
     }
 
-    static void viewJobs() {}
+    static void viewJobs() {
+        System.out.println("HAFSA");
+    }
     static void searchJob() {}
     static void updateJob() {System.out.println("afeera");}
     static void deleteJob() {
