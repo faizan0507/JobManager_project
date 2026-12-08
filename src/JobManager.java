@@ -96,54 +96,8 @@ public class JobManager {
 
     }
 
-    static void viewJobs() {
-        System.out.println("\n==== VIEW ALL JOBS ====");
-
-        if (jobCount == 0) {
-            System.out.println("No jobs available!");
-            return;
-        }
-
-        for (int i = 0; i < jobCount; i++) {
-            System.out.println("\nJob " + (i + 1));
-            System.out.println("-------------------------");
-            System.out.println("Title       : " + titles[i]);
-            System.out.println("Description : " + descriptions[i]);
-            System.out.println("Date        : " + dates[i]);
-            System.out.println("Status      : " + statuses[i]);
-        }
-
-    }
-    static void searchJob() {
-        System.out.println("\n==== SEARCH JOB ====");
-
-        if (jobCount == 0) {
-            System.out.println("No jobs available to search!");
-            return;
-        }
-        String searchJobTitle = askForText("Enter job title to search: ");
-
-        boolean found = false;
-
-        for (int i = 0; i < jobCount; i++) {
-
-            if (titles[i] == (searchTitle) ) {
-
-                System.out.println("\nJob Found!");
-                System.out.println("-------------------------");
-                System.out.println("Title       : " + titles[i]);
-                System.out.println("Description : " + descriptions[i]);
-                System.out.println("Date        : " + dates[i]);
-                System.out.println("Status      : " + statuses[i]);
-
-                found = true;
-                break;
-            }
-        }
-        if (!found) {
-            System.out.println("No Job Found!");
-        }
-    }
+    static void viewJobs() {}
+    static void searchJob() {}
     static void updateJob() {System.out.println("afeera");}
     static void deleteJob() {
         System.out.println("Mursaleen");
