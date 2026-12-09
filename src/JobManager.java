@@ -148,7 +148,7 @@ public class JobManager {
         }
     }
 
-    if (found=false) {
+    if (found = false) {
         System.out.println("Job not found!");
     }
 }
