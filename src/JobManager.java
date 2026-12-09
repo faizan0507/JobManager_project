@@ -96,11 +96,13 @@ public class JobManager {
 
     }
     static void viewJobs() {
-                System.out.println("\n==== VIEW ALL JOBS ====");
 
             if (jobCount == 0) {
                 System.out.println("No jobs available!");
                 return;
+            }
+            else{
+                System.out.println("\n==== VIEW ALL JOBS ====");
             }
             for (int i = 0; i < jobCount; i++) {
 
@@ -113,6 +115,7 @@ public class JobManager {
 
           }
        }
+
     static void searchJob() {
     System.out.println("\n==== SEARCH JOB ====");
 
