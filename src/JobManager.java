@@ -14,39 +14,58 @@ public class JobManager {
     public static void main (String[] args) {
         int choice;
         do {
-            showMenu();
-            System.out.print("\nEnter your choice: ");
-            choice = Integer.parseInt(input.nextLine().trim());
+
+            while(true) {
+                showMenu();
+                try {
+                    System.out.print("\nEnter your choice: ");
+                    choice = Integer.parseInt(input.nextLine().trim());
+                    break;
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                    System.out.println("Please enter valid number");
+                }
+            }
 
             switch(choice) {
                 case 1:
                     addJob();
                     break;
+
                 case 2:
                     viewJobs();
                     break;
+
                 case 3:
                     searchJob();
                     break;
+
                 case 4:
-                    updateJob();
+                    updateJobStatus();
                     break;
+
                 case 5:
                     deleteJob();
                     break;
+
                 case 6:
                     jobSummary();
                     break;
+
                 case 0:
                     System.out.println("\nThank you for using our program :)");
                     System.out.println("Goodbye!");
                     break;
+
                 default:
                     System.out.println("Invalid Choice!");
             }
 
         }while(choice != 0);
+
     }
+
+    // Show Mwnu
 
     static void showMenu() {
         System.out.println("\n==== Job Manager ====\n");
@@ -58,6 +77,8 @@ public class JobManager {
         System.out.println("6. Job Summary");
         System.out.println("0. Exit");
     }
+
+
     static String askForText(String message) {
         String text="";
         while(text.isEmpty()){
@@ -78,6 +99,7 @@ public class JobManager {
         jobCount++;
     }
 
+    // Add Job
 
     static void addJob() {
         if(jobCount>=titles.length){
@@ -95,6 +117,9 @@ public class JobManager {
         System.out.println("Status: Pending");
 
     }
+
+    // View Job
+
     static void viewJobs() {
 
             if (jobCount == 0) {
@@ -116,13 +141,18 @@ public class JobManager {
           }
        }
 
+    // Search Job
+
     static void searchJob() {
-    System.out.println("\n==== SEARCH JOB ====");
 
     if (jobCount == 0) {
         System.out.println("No jobs available to search!");
         return;
     }
+    else{
+        System.out.println("\n==== SEARCH JOB ====");
+    }
+
     System.out.print("Enter Job Title or Keyword: ");
     String keyword = input.nextLine().trim();
 
@@ -148,13 +178,15 @@ public class JobManager {
         }
     }
 
-    if (found == false) {
-        System.out.println("Job not found!");
+        if (!found) {
+            System.out.println("Job not found!");
+        }
+
     }
 
-}
+    // Update Job Status
 
-    static void updateJob() {
+    static void updateJobStatus() {
 
             if (jobCount <= 0) {
 
@@ -206,6 +238,8 @@ public class JobManager {
             System.out.println("Job status updated successfully!");
 
     }
+
+    // Delete Job
 
     static void deleteJob() {
 
@@ -261,58 +295,10 @@ public class JobManager {
             System.out.println("Deleted Job: " + deleteTitle);
     }
 
+    // Job Summary
+
     static void jobSummary() {
 
-            if (jobCount == 0) {
-                System.out.println("\nNo jobs available to delete.");
-                return;
-            }
-
-            System.out.println("\n========== DELETE JOB ==========");
-            System.out.println("Available Jobs:");
-
-            for (int i = 0; i < jobCount; i++) {
-                System.out.println((i + 1) + ". " + titles[i]);
-            }
-
-            System.out.print("\nEnter the job title you want to delete: ");
-            String deleteTitle = input.nextLine().trim();
-
-            int index = -1;
-
-            for (int i = 0; i < jobCount; i++) {
-
-                if (titles[i] != null &&
-                        titles[i].equalsIgnoreCase(deleteTitle)) {
-
-                    index = i;
-                    break;
-                }
-            }
-
-            if (index == -1) {
-                System.out.println("\nJob not found!");
-                return;
-            }
-
-            for (int i = index; i < jobCount - 1; i++) {
-
-                titles[i] = titles[i + 1];
-                descriptions[i] = descriptions[i + 1];
-                dates[i] = dates[i + 1];
-                statuses[i] = statuses[i + 1];
-
-            }
-
-            jobCount--;
-
-            titles[jobCount] = null;
-            descriptions[jobCount] = null;
-            dates[jobCount] = null;
-            statuses[jobCount] = null;
-
-            System.out.println("\nJob deleted successfully!");
-            System.out.println("Deleted Job: " + deleteTitle);
         }
 
 }
