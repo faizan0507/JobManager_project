@@ -1,5 +1,3 @@
-import jdk.swing.interop.SwingInterOpUtils;
-
 import java.util.Scanner;
 public class JobManager {
 
@@ -198,7 +196,6 @@ public class JobManager {
                 statuses[i] = statuses[i + 1];
 
             }
-
 
             jobCount--;
 

@@ -9,23 +9,23 @@ public class AddJob {
     static String[] statuses = new String[MAX];
     static int jobCount = 0;
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
+            if (jobCount >= MAX) {
+                System.out.println("Sorry,the job list is full!");
+                return;
+            }
+            System.out.println("\n==== ADD NEW JOB ====");
+            String title = askForText("Enter job title: ");
+            String description = askForText("Enter job description: ");
+            String date = askForText("Enter job date(e.g 25-11-2026): ");
+            storeJob(title, description, date, "Pending");
 
-        if(jobCount>=titles.length){
-            System.out.println("Sorry,the job list is full!");
-            return;
-        }
-        System.out.println("\n==== ADD NEW JOB ====");
-        String title=askForText("Enter job title: ");
-        String description = askForText("Enter job description: ");
-        String date = askForText("Enter job date(e.g 25-11-2026): ");
-        storeJob(title,description,date,"Pending");
+            System.out.println("\nJob added successfully!");
+            System.out.println("Title: " + title);
+            System.out.println("Status: ");
 
-        System.out.println("\nJob added successfully!");
-        System.out.println("Title: " + title);
-        System.out.println("Status: Pending");
     }
 
     static void storeJob(String title,String description,String date,String status){
@@ -45,7 +45,6 @@ public class AddJob {
             if(text.isEmpty()){
                 System.out.println("This cannot be empty.Please try again.");
             }
-
         }
         return text;
     }
