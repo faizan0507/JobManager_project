@@ -8,7 +8,7 @@ public class JobManager {
     static String[] statuses = new String[100];
     static int jobCount = 0;
 
-    // Dont do any change in class. Write code in your own assigned methods.
+    // Don't do any change in class. Write code in your own assigned methods.
     // If  you want any change ask me (Faizan) for the changing in class
 
     public static void main (String[] args) {
