@@ -104,8 +104,110 @@ public class JobManager {
     static void searchJob() {}
     static void updateJob() {System.out.println("afeera");}
     static void deleteJob() {
-        System.out.println("Mursaleen");
-    }
-    static void jobSummary() {}
+            if (jobCount == 0) {
+                System.out.println("\nNo jobs available to delete.");
+                return;
+            }
+            System.out.println("\n========== DELETE JOB ==========");
+            System.out.println("Available Jobs:");
 
-}
+            for (int i = 0; i < jobCount; i++) {
+                System.out.println((i + 1) + ". " + titles[i]);
+            }
+
+            System.out.print("\nEnter the job title you want to delete: ");
+            String deleteTitle = input.nextLine().trim();
+
+            int index = -1;
+
+
+            for (int i = 0; i < jobCount; i++) {
+
+                if (titles[i] != null &&
+                        titles[i].equalsIgnoreCase(deleteTitle)) {
+
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index == -1) {
+                System.out.println("\nJob not found!");
+                return;
+            }
+
+            for (int i = index; i < jobCount - 1; i++) {
+
+                titles[i] = titles[i + 1];
+                descriptions[i] = descriptions[i + 1];
+                dates[i] = dates[i + 1];
+                statuses[i] = statuses[i + 1];
+
+            }
+
+            jobCount--;
+
+            titles[jobCount] = null;
+            descriptions[jobCount] = null;
+            dates[jobCount] = null;
+            statuses[jobCount] = null;
+
+            System.out.println("\nJob deleted successfully!");
+            System.out.println("Deleted Job: " + deleteTitle);
+        }
+
+    static void jobSummary() {
+
+            if (jobCount == 0) {
+                System.out.println("\nNo jobs available to delete.");
+                return;
+            }
+
+            System.out.println("\n========== DELETE JOB ==========");
+            System.out.println("Available Jobs:");
+
+            for (int i = 0; i < jobCount; i++) {
+                System.out.println((i + 1) + ". " + titles[i]);
+            }
+
+            System.out.print("\nEnter the job title you want to delete: ");
+            String deleteTitle = input.nextLine().trim();
+
+            int index = -1;
+
+            for (int i = 0; i < jobCount; i++) {
+
+                if (titles[i] != null &&
+                        titles[i].equalsIgnoreCase(deleteTitle)) {
+
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index == -1) {
+                System.out.println("\nJob not found!");
+                return;
+            }
+
+            for (int i = index; i < jobCount - 1; i++) {
+
+                titles[i] = titles[i + 1];
+                descriptions[i] = descriptions[i + 1];
+                dates[i] = dates[i + 1];
+                statuses[i] = statuses[i + 1];
+
+            }
+
+
+            jobCount--;
+
+            titles[jobCount] = null;
+            descriptions[jobCount] = null;
+            dates[jobCount] = null;
+            statuses[jobCount] = null;
+
+            System.out.println("\nJob deleted successfully!");
+            System.out.println("Deleted Job: " + deleteTitle);
+        }
+    }
