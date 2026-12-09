@@ -148,12 +148,67 @@ public class JobManager {
         }
     }
 
-    if (found = false) {
+    if (found == false) {
         System.out.println("Job not found!");
     }
+
 }
-    static void updateJob() {System.out.println("afeera");}
+
+    static void updateJob() {
+
+            if (jobCount <= 0) {
+
+                System.out.println("No jobs available.");
+                return;
+            }
+
+            System.out.println("\nAvailable Jobs:");
+
+            for (int i = 0; i < jobCount; i++) {
+                System.out.println((i + 1) + ". " + titles[i] + " (" + statuses[i] + ")");
+            }
+
+
+            System.out.print("Enter job number: ");
+
+            int index = input.nextInt() - 1;
+            input.nextLine();
+
+            if (index < 0 || index >= jobCount) {
+                System.out.println("Invalid job number.");
+                return;
+            }
+
+            System.out.println("\nSelect Status:");
+            System.out.println("1. Pending");
+            System.out.println("2. In Progress");
+            System.out.println("3. Completed");
+
+            System.out.print("Choice: ");
+            int choice = input.nextInt();
+            input.nextLine(); // clear newline
+
+            switch (choice) {
+                case 1:
+                    statuses[index] = "Pending";
+                    break;
+                case 2:
+                    statuses[index] = "In Progress";
+                    break;
+                case 3:
+                    statuses[index] = "Completed";
+                    break;
+                default:
+                   System.out.println("Invalid status.");
+                   return;
+            }
+
+            System.out.println("Job status updated successfully!");
+
+    }
+
     static void deleteJob() {
+
             if (jobCount == 0) {
                 System.out.println("\nNo jobs available to delete.");
                 return;
@@ -204,7 +259,7 @@ public class JobManager {
 
             System.out.println("\nJob deleted successfully!");
             System.out.println("Deleted Job: " + deleteTitle);
-        }
+    }
 
     static void jobSummary() {
 
@@ -259,4 +314,5 @@ public class JobManager {
             System.out.println("\nJob deleted successfully!");
             System.out.println("Deleted Job: " + deleteTitle);
         }
-    }
+
+}
