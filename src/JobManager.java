@@ -117,41 +117,7 @@ public class JobManager {
        }
 
     static void searchJob() {
-    System.out.println("\n==== SEARCH JOB ====");
-
-    if (jobCount == 0) {
-        System.out.println("No jobs available to search!");
-        return;
-    }
-    System.out.print("Enter Job Title or Keyword: ");
-    String keyword = input.nextLine().trim();
-
-    if (keyword.isEmpty()) {
-        System.out.println("Search keyword cannot be empty!");
-        return;
-    }
-    boolean found = false;
-
-    for (int i = 0; i < jobCount; i++) {
-
-        if (titles[i].toLowerCase().contains(keyword.toLowerCase()) ||
-            descriptions[i].toLowerCase().contains(keyword.toLowerCase())) {
-
-            System.out.println("\nJob Found!");
-            System.out.println("-------------------------");
-            System.out.println("Title       : " + titles[i]);
-            System.out.println("Description : " + descriptions[i]);
-            System.out.println("Date        : " + dates[i]);
-            System.out.println("Status      : " + statuses[i]);
-
-            found = true;
-        }
-    }
-
-    if (found=false) {
-        System.out.println("Job not found!");
-    }
-}
+        System.out.println("h");}
     static void updateJob() {System.out.println("afeera");}
     static void deleteJob() {
             if (jobCount == 0) {
