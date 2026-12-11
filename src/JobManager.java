@@ -145,45 +145,35 @@ public class JobManager {
 
     static void searchJob() {
 
-    if (jobCount == 0) {
-        System.out.println("No jobs available to search!");
-        return;
-    }
-    else{
         System.out.println("\n==== SEARCH JOB ====");
-    }
 
-    System.out.print("Enter Job Title or Keyword: ");
-    String keyword = input.nextLine().trim();
-
-    if (keyword.isEmpty()) {
-        System.out.println("Search keyword cannot be empty!");
-        return;
-    }
-    boolean found = false;
-
-    for (int i = 0; i < jobCount; i++) {
-
-        if (titles[i].toLowerCase().contains(keyword.toLowerCase()) ||
-            descriptions[i].toLowerCase().contains(keyword.toLowerCase())) {
-
-            System.out.println("\nJob Found!");
-            System.out.println("-------------------------");
-            System.out.println("Title       : " + titles[i]);
-            System.out.println("Description : " + descriptions[i]);
-            System.out.println("Date        : " + dates[i]);
-            System.out.println("Status      : " + statuses[i]);
-
-            found = true;
+        if (jobCount == 0) {
+            System.out.println("No jobs available to search!");
+            return;
         }
-    }
+        String searchJobTitle = askForText("Enter job title to search: ");
 
-        if (!found) {
+        boolean found = false;
+
+        for (int i = 0; i < jobCount; i++) {
+
+            if (titles[i] == (searchJobTitle) ) {
+
+                System.out.println("\nJob Found!");
+                System.out.println("-------------------------");
+                System.out.println("Title       : " + titles[i]);
+                System.out.println("Description : " + descriptions[i]);
+                System.out.println("Date        : " + dates[i]);
+                System.out.println("Status      : " + statuses[i]);
+
+                found = true;
+                break;
+            }
+        }
+        if (found==false) {
             System.out.println("Job not found!");
         }
-
     }
-
     // Update Job Status
 
     static void updateJobStatus() {
