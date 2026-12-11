@@ -145,14 +145,15 @@ public class JobManager {
 
     static void searchJob() {
 
-        System.out.println("\n==== SEARCH JOB ====");
-
         if (jobCount == 0) {
             System.out.println("No jobs available to search!");
             return;
         }
-        String searchJobTitle = askForText("Enter job title to search: ");
-
+        else {
+            System.out.println("\n==== SEARCH JOB ====");
+        }
+        String searchJobTitle = askForText("");
+        System.out.println("Enter job title to search:");
         boolean found = false;
 
         for (int i = 0; i < jobCount; i++) {
@@ -170,7 +171,7 @@ public class JobManager {
                 break;
             }
         }
-        if (found==false) {
+        if (found == false) {
             System.out.println("Job not found!");
         }
     }
