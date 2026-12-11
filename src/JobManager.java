@@ -13,14 +13,14 @@ public class JobManager {
     // Dont do any change in class. Write code in your own assigned methods.
     // If  you want any change ask me (Faizan) for the changing in class
 
-    public static void main (String[] args) {
+    public static void main(String[] args) {
         int choice;
         do {
             showMenu();
             System.out.print("\nEnter your choice: ");
             choice = Integer.parseInt(input.nextLine().trim());
 
-            switch(choice) {
+            switch (choice) {
                 case 1:
                     addJob();
                     break;
@@ -47,7 +47,7 @@ public class JobManager {
                     System.out.println("Invalid Choice!");
             }
 
-        }while(choice != 0);
+        } while (choice != 0);
     }
 
     static void showMenu() {
@@ -60,37 +60,39 @@ public class JobManager {
         System.out.println("6. Job Summary");
         System.out.println("0. Exit");
     }
+
     static String askForText(String message) {
-        String text="";
-        while(text.isEmpty()){
+        String text = "";
+        while (text.isEmpty()) {
             System.out.print(message);
-            text=input.nextLine().trim();
-            if(text.isEmpty()){
+            text = input.nextLine().trim();
+            if (text.isEmpty()) {
                 System.out.println("This cannot be empty.Please try again.");
             }
 
         }
         return text;
     }
-    static void storeJob(String title,String description,String date,String status){
-        titles[jobCount]=title;
-        descriptions[jobCount]=description;
-        dates[jobCount]=date;
-        statuses[jobCount]=status;
+
+    static void storeJob(String title, String description, String date, String status) {
+        titles[jobCount] = title;
+        descriptions[jobCount] = description;
+        dates[jobCount] = date;
+        statuses[jobCount] = status;
         jobCount++;
     }
 
 
     static void addJob() {
-        if(jobCount>=titles.length){
+        if (jobCount >= titles.length) {
             System.out.println("Sorry,the job list is full!");
             return;
         }
         System.out.println("\n==== ADD NEW JOB ====");
-        String title=askForText("Enter job title: ");
+        String title = askForText("Enter job title: ");
         String description = askForText("Enter job description: ");
         String date = askForText("Enter job date(e.g 25-11-2026): ");
-        storeJob(title,description,date,"Pending");
+        storeJob(title, description, date, "Pending");
 
         System.out.println("\nJob added successfully!");
         System.out.println("Title: " + title);
@@ -101,113 +103,65 @@ public class JobManager {
     static void viewJobs() {
         System.out.println("HAFSA");
     }
-    static void searchJob() {}
-    static void updateJob() {System.out.println("afeera");}
-    static void deleteJob() {
-            if (jobCount == 0) {
-                System.out.println("\nNo jobs available to delete.");
-                return;
-            }
-            System.out.println("\n========== DELETE JOB ==========");
-            System.out.println("Available Jobs:");
 
-            for (int i = 0; i < jobCount; i++) {
-                System.out.println((i + 1) + ". " + titles[i]);
-            }
-
-            System.out.print("\nEnter the job title you want to delete: ");
-            String deleteTitle = input.nextLine().trim();
-
-            int index = -1;
-
-
-            for (int i = 0; i < jobCount; i++) {
-
-                if (titles[i] != null &&
-                        titles[i].equalsIgnoreCase(deleteTitle)) {
-
-                    index = i;
-                    break;
-                }
-            }
-
-            if (index == -1) {
-                System.out.println("\nJob not found!");
-                return;
-            }
-
-            for (int i = index; i < jobCount - 1; i++) {
-
-                titles[i] = titles[i + 1];
-                descriptions[i] = descriptions[i + 1];
-                dates[i] = dates[i + 1];
-                statuses[i] = statuses[i + 1];
-
-            }
-
-            jobCount--;
-
-            titles[jobCount] = null;
-            descriptions[jobCount] = null;
-            dates[jobCount] = null;
-            statuses[jobCount] = null;
-
-            System.out.println("\nJob deleted successfully!");
-            System.out.println("Deleted Job: " + deleteTitle);
-        }
-
-    static void jobSummary() {
-
-            if (jobCount == 0) {
-                System.out.println("\nNo jobs available to delete.");
-                return;
-            }
-
-            System.out.println("\n========== DELETE JOB ==========");
-            System.out.println("Available Jobs:");
-
-            for (int i = 0; i < jobCount; i++) {
-                System.out.println((i + 1) + ". " + titles[i]);
-            }
-
-            System.out.print("\nEnter the job title you want to delete: ");
-            String deleteTitle = input.nextLine().trim();
-
-            int index = -1;
-
-            for (int i = 0; i < jobCount; i++) {
-
-                if (titles[i] != null &&
-                        titles[i].equalsIgnoreCase(deleteTitle)) {
-
-                    index = i;
-                    break;
-                }
-            }
-
-            if (index == -1) {
-                System.out.println("\nJob not found!");
-                return;
-            }
-
-            for (int i = index; i < jobCount - 1; i++) {
-
-                titles[i] = titles[i + 1];
-                descriptions[i] = descriptions[i + 1];
-                dates[i] = dates[i + 1];
-                statuses[i] = statuses[i + 1];
-
-            }
-
-
-            jobCount--;
-
-            titles[jobCount] = null;
-            descriptions[jobCount] = null;
-            dates[jobCount] = null;
-            statuses[jobCount] = null;
-
-            System.out.println("\nJob deleted successfully!");
-            System.out.println("Deleted Job: " + deleteTitle);
-        }
+    static void searchJob() {
     }
+
+    static void updateJob() {
+        System.out.println("afeera");
+    }
+
+    static void deleteJob() {
+        if (jobCount == 0) {
+            System.out.println("\nNo jobs available to delete.");
+            return;
+        }
+        System.out.println("\n========== DELETE JOB ==========");
+        System.out.println("Available Jobs:");
+
+        for (int i = 0; i < jobCount; i++) {
+            System.out.println((i + 1) + ". " + titles[i]);
+        }
+
+        System.out.print("\nEnter the job title you want to delete: ");
+        String deleteTitle = input.nextLine().trim();
+
+        int index = -1;
+
+
+        for (int i = 0; i < jobCount; i++) {
+
+            if (titles[i] != null &&
+                    titles[i].equalsIgnoreCase(deleteTitle)) {
+
+                index = i;
+                break;
+            }
+        }
+
+        if (index == -1) {
+            System.out.println("\nJob not found!");
+            return;
+        }
+
+        for (int i = index; i < jobCount - 1; i++) {
+
+            titles[i] = titles[i + 1];
+            descriptions[i] = descriptions[i + 1];
+            dates[i] = dates[i + 1];
+            statuses[i] = statuses[i + 1];
+
+        }
+
+        jobCount--;
+
+        titles[jobCount] = null;
+        descriptions[jobCount] = null;
+        dates[jobCount] = null;
+        statuses[jobCount] = null;
+
+        System.out.println("\nJob deleted successfully!");
+        System.out.println("Deleted Job: " + deleteTitle);
+    }
+}
+        static void jobSummary(){
