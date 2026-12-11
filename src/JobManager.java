@@ -68,7 +68,7 @@ public class JobManager {
     // Show Mwnu
 
     static void showMenu() {
-        System.out.println("\n==== Job Manager ====\n");
+        System.out.println("\n==== JOB MANAGER ====\n");
         System.out.println("1. Add Job");
         System.out.println("2. View Jobs");
         System.out.println("3. Search Job");
@@ -298,7 +298,46 @@ public class JobManager {
     // Job Summary
 
     static void jobSummary() {
+        int completed = 0;
+        int pending = 0;
+        int inProgress = 0;
+
+        // Count jobs according to their status
+        for (int i = 0; i < jobCount; i++) {
+
+            if (statuses[i] == null) {
+                continue;
+            }
+
+            if (statuses[i].equalsIgnoreCase("Completed")) {
+
+                completed++;
+
+            } else if (statuses[i].equalsIgnoreCase("Pending")) {
+
+                pending++;
+
+            } else if (statuses[i].equalsIgnoreCase("In Progress")) {
+
+                inProgress++;
+
+            }
 
         }
+
+        // Display summary report
+        System.out.println("\n==== JOB SUMMARY ====");
+
+        System.out.println("Total Jobs: " + jobCount);
+
+        System.out.println("Completed Jobs: " + completed);
+
+        System.out.println("Pending Jobs: " + pending);
+
+        System.out.println("In Progress Jobs: " + inProgress);
+
+        System.out.println("\n========================================");
+
+    }
 
 }
