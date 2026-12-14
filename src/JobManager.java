@@ -152,13 +152,15 @@ public class JobManager {
         else {
             System.out.println("\n==== SEARCH JOB ====");
         }
-        String searchJobTitle = askForText("");
+//        String searchJobTitle = askForText("");
         System.out.println("Enter job title to search:");
+        String searchJobTitle = input.nextLine();
+
         boolean found = false;
 
         for (int i = 0; i < jobCount; i++) {
 
-            if (titles[i] == (searchJobTitle) ) {
+            if (titles[i] != (searchJobTitle) ) {
 
                 System.out.println("\nJob Found!");
                 System.out.println("-------------------------");
