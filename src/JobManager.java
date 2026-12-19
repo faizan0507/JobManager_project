@@ -102,6 +102,7 @@ public class JobManager {
     // Add Job
 
     static void addJob() {
+
         if(jobCount>=titles.length){
             System.out.println("Sorry,the job list is full!");
             return;
@@ -146,37 +147,43 @@ public class JobManager {
     static void searchJob() {
 
         if (jobCount == 0) {
-            System.out.println("No jobs available to search!");
+            System.out.println("\nNo jobs available to search!");
             return;
         }
-        else {
-            System.out.println("\n==== SEARCH JOB ====");
-        }
-//        String searchJobTitle = askForText("");
-        System.out.println("Enter job title to search:");
-        String searchJobTitle = input.nextLine();
 
-        boolean found = false;
+        System.out.println("\n==== SEARCH JOB ====");
+        System.out.println("Available Jobs:");
 
         for (int i = 0; i < jobCount; i++) {
-
-            if (titles[i] != (searchJobTitle) ) {
-
-                System.out.println("\nJob Found!");
-                System.out.println("-------------------------");
-                System.out.println("Title       : " + titles[i]);
-                System.out.println("Description : " + descriptions[i]);
-                System.out.println("Date        : " + dates[i]);
-                System.out.println("Status      : " + statuses[i]);
-
-                found = true;
-                break;
-            }
+            System.out.println((i + 1) + ". " + titles[i]);
         }
-        if (found == false) {
-            System.out.println("Job not found!");
+
+        System.out.print("\nEnter the job number to search: ");
+
+        int jobNumber;
+        try {
+            jobNumber = Integer.parseInt(input.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("\nInvalid input! Please enter a number.");
+            return;
         }
+
+        if (jobNumber < 1 || jobNumber > jobCount) {
+            System.out.println("\nJob not found!");
+            return;
+        }
+
+        int index = jobNumber - 1;
+
+        System.out.println("\nJob Found!");
+        System.out.println("-------------------------");
+        System.out.println("Title       : " + titles[index]);
+        System.out.println("Description : " + descriptions[index]);
+        System.out.println("Date        : " + dates[index]);
+        System.out.println("Status      : " + statuses[index]);
+
     }
+
     // Update Job Status
 
     static void updateJobStatus() {
@@ -209,7 +216,7 @@ public class JobManager {
             System.out.println("2. In Progress");
             System.out.println("3. Completed");
 
-            System.out.print("Choice: ");
+            System.out.print("Enter choice: ");
             int choice = input.nextInt();
             input.nextLine(); // clear newline
 
@@ -236,56 +243,52 @@ public class JobManager {
 
     static void deleteJob() {
 
-            if (jobCount == 0) {
-                System.out.println("\nNo jobs available to delete.");
-                return;
-            }
-            System.out.println("\n========== DELETE JOB ==========");
-            System.out.println("Available Jobs:");
+        if (jobCount == 0) {
+            System.out.println("\nNo jobs available to delete.");
+            return;
+        }
 
-            for (int i = 0; i < jobCount; i++) {
-                System.out.println((i + 1) + ". " + titles[i]);
-            }
+        System.out.println("\n========== DELETE JOB ==========");
+        System.out.println("Available Jobs:");
 
-            System.out.print("\nEnter the job title you want to delete: ");
-            String deleteTitle = input.nextLine().trim();
+        for (int i = 0; i < jobCount; i++) {
+            System.out.println((i + 1) + ". " + titles[i]);
+        }
 
-            int index = -1;
+        System.out.print("\nEnter the job number you want to delete: ");
 
+        int jobNumber;
+        try {
+            jobNumber = Integer.parseInt(input.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("\nInvalid input! Please enter a number.");
+            return;
+        }
 
-            for (int i = 0; i < jobCount; i++) {
+        if (jobNumber < 1 || jobNumber > jobCount) {
+            System.out.println("\nJob not found!");
+            return;
+        }
 
-                if (titles[i] != null &&
-                        titles[i].equalsIgnoreCase(deleteTitle)) {
+        int index = jobNumber - 1;
+        String deletedTitle = titles[index];
 
-                    index = i;
-                    break;
-                }
-            }
+        for (int i = index; i < jobCount - 1; i++) {
+            titles[i] = titles[i + 1];
+            descriptions[i] = descriptions[i + 1];
+            dates[i] = dates[i + 1];
+            statuses[i] = statuses[i + 1];
+        }
 
-            if (index == -1) {
-                System.out.println("\nJob not found!");
-                return;
-            }
+        jobCount--;
 
-            for (int i = index; i < jobCount - 1; i++) {
+        titles[jobCount] = null;
+        descriptions[jobCount] = null;
+        dates[jobCount] = null;
+        statuses[jobCount] = null;
 
-                titles[i] = titles[i + 1];
-                descriptions[i] = descriptions[i + 1];
-                dates[i] = dates[i + 1];
-                statuses[i] = statuses[i + 1];
-
-            }
-
-            jobCount--;
-
-            titles[jobCount] = null;
-            descriptions[jobCount] = null;
-            dates[jobCount] = null;
-            statuses[jobCount] = null;
-
-            System.out.println("\nJob deleted successfully!");
-            System.out.println("Deleted Job: " + deleteTitle);
+        System.out.println("\nJob deleted successfully!");
+        System.out.println("Deleted Job: " + deletedTitle);
     }
 
     // Job Summary
@@ -319,6 +322,7 @@ public class JobManager {
         }
 
         // Display summary report
+
         System.out.println("\n==== JOB SUMMARY ====");
 
         System.out.println("Total Jobs: " + jobCount);
