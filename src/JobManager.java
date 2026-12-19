@@ -65,7 +65,7 @@ public class JobManager {
 
     }
 
-    // Show Mwnu
+    // Show Menu
 
     static void showMenu() {
         System.out.println("\n==== JOB MANAGER ====\n");
