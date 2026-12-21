@@ -127,9 +127,8 @@ public class JobManager {
                 System.out.println("No jobs available!");
                 return;
             }
-            else{
                 System.out.println("\n==== VIEW ALL JOBS ====");
-            }
+
             for (int i = 0; i < jobCount; i++) {
 
                 System.out.println("\nJob " + (i + 1));
