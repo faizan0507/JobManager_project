@@ -8,20 +8,20 @@ public class JobManager {
     static String[] statuses = new String[100];
     static int jobCount = 0;
 
-    // Don't do any change in class. Write code in your own assigned methods.
+    // Don't do any change in class. Writ2.e code in your own assigned methods.
     // If  you want any change ask me (Faizan) for the changing in class
 
     public static void main (String[] args) {
         int choice;
         do {
-
             while(true) {
                 showMenu();
                 try {
                     System.out.print("\nEnter your choice: ");
                     choice = Integer.parseInt(input.nextLine().trim());
                     break;
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     System.out.println(e.getMessage());
                     System.out.println("Please enter valid number");
                 }
@@ -103,12 +103,12 @@ public class JobManager {
 
     static void addJob() {
 
-        if(jobCount>=titles.length){
+        if(jobCount >= titles.length){
             System.out.println("Sorry,the job list is full!");
             return;
         }
         System.out.println("\n==== ADD NEW JOB ====");
-        String title=askForText("Enter job title: ");
+        String title = askForText("Enter job title: ");
         String description = askForText("Enter job description: ");
         String date = askForText("Enter job date(e.g 25-11-2026): ");
         storeJob(title,description,date,"Pending");
@@ -127,9 +127,9 @@ public class JobManager {
                 System.out.println("No jobs available!");
                 return;
             }
-            else{
-                System.out.println("\n==== VIEW ALL JOBS ====");
-            }
+
+            System.out.println("\n==== VIEW ALL JOBS ====");
+
             for (int i = 0; i < jobCount; i++) {
 
                 System.out.println("\nJob " + (i + 1));
@@ -163,7 +163,8 @@ public class JobManager {
         int jobNumber;
         try {
             jobNumber = Integer.parseInt(input.nextLine().trim());
-        } catch (NumberFormatException e) {
+        }
+        catch (NumberFormatException e) {
             System.out.println("\nInvalid input! Please enter a number.");
             return;
         }
@@ -260,7 +261,8 @@ public class JobManager {
         int jobNumber;
         try {
             jobNumber = Integer.parseInt(input.nextLine().trim());
-        } catch (NumberFormatException e) {
+        }
+        catch (NumberFormatException e) {
             System.out.println("\nInvalid input! Please enter a number.");
             return;
         }
