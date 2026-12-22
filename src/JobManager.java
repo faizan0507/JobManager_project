@@ -1,17 +1,23 @@
 import java.util.Scanner;
+import java.io.*;
 public class JobManager {
 
+    static final int MAX = 100;
+    static final String FILE_NAME = "jobs.txt";
     static Scanner input = new Scanner(System.in);
-    static String[] titles = new String[100];
-    static String[] descriptions = new String[100];
-    static String[] dates = new String[100];
-    static String[] statuses = new String[100];
+    static String[] titles = new String[MAX];
+    static String[] descriptions = new String[MAX];
+    static String[] dates = new String[MAX];
+    static String[] statuses = new String[MAX];
     static int jobCount = 0;
 
     // Don't do any change in class. Writ2.e code in your own assigned methods.
     // If  you want any change ask me (Faizan) for the changing in class
 
     public static void main (String[] args) {
+
+        loadJobs();
+
         int choice;
         do {
             while(true) {
@@ -65,6 +71,61 @@ public class JobManager {
 
     }
 
+    // Save Jobs To File
+
+    static void saveJobs() {
+        PrintWriter writer = null;
+
+        try {
+            writer = new PrintWriter(new FileWriter(FILE_NAME));
+
+            for (int i = 0; i < jobCount; i++) {
+                writer.println(titles[i].replace(" | ", "-") + " | "
+                        + descriptions[i].replace(" | ", "-") + " | "
+                        + dates[i].replace(" | ", "-") + " | "
+                        + statuses[i]);
+            }
+        }
+        catch (IOException e) {
+            System.out.println("\nError saving jobs!");
+        }
+        finally {
+            if (writer != null) {
+                writer.close();
+            }
+        }
+    }
+
+    static void loadJobs() {
+        File file = new File(FILE_NAME);
+
+        if (!file.exists()) {
+            return;
+        }
+
+        Scanner reader = null;
+
+        try {
+            reader = new Scanner(file);
+
+            while (reader.hasNextLine() && jobCount < MAX) {
+                String[] parts = reader.nextLine().split("\\|");
+
+                if (parts.length == 4) {
+                    storeJob(parts[0], parts[1], parts[2], parts[3]);
+                }
+            }
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("\nError loading jobs!");
+        }
+        finally {
+            if (reader != null) {
+                reader.close();
+            }
+        }
+    }
+
     // Show Menu
 
     static void showMenu() {
@@ -110,8 +171,9 @@ public class JobManager {
         System.out.println("\n==== ADD NEW JOB ====");
         String title = askForText("Enter job title: ");
         String description = askForText("Enter job description: ");
-        String date = askForText("Enter job date(e.g 25-11-2026): ");
+        String date = askForText("Enter date(e.g 25-11-2026): ");
         storeJob(title,description,date,"Pending");
+        saveJobs();
 
         System.out.println("\nJob added successfully!");
         System.out.println("Title: " + title);
@@ -123,24 +185,24 @@ public class JobManager {
 
     static void viewJobs() {
 
-            if (jobCount == 0) {
-                System.out.println("No jobs available!");
-                return;
-            }
+        if (jobCount == 0) {
+            System.out.println("No jobs available!");
+            return;
+        }
 
-            System.out.println("\n==== VIEW ALL JOBS ====");
+        System.out.println("\n==== VIEW ALL JOBS ====");
 
-            for (int i = 0; i < jobCount; i++) {
+        for (int i = 0; i < jobCount; i++) {
 
-                System.out.println("\nJob " + (i + 1));
-                System.out.println("-------------------------");
-                System.out.println("Title       : " + titles[i]);
-                System.out.println("Description : " + descriptions[i]);
-                System.out.println("Date        : " + dates[i]);
-                System.out.println("Status      : " + statuses[i]);
+            System.out.println("\nJob " + (i + 1));
+            System.out.println("-------------------------");
+            System.out.println("Title       : " + titles[i]);
+            System.out.println("Description : " + descriptions[i]);
+            System.out.println("Date        : " + dates[i]);
+            System.out.println("Status      : " + statuses[i]);
 
-          }
-       }
+        }
+    }
 
     // Search Job
 
@@ -189,54 +251,55 @@ public class JobManager {
 
     static void updateJobStatus() {
 
-            if (jobCount <= 0) {
+        if (jobCount <= 0) {
 
-                System.out.println("No jobs available.");
+            System.out.println("No jobs available.");
+            return;
+        }
+
+        System.out.println("\nAvailable Jobs:");
+
+        for (int i = 0; i < jobCount; i++) {
+            System.out.println((i + 1) + ". " + titles[i] + " (" + statuses[i] + ")");
+        }
+
+
+        System.out.print("Enter job number: ");
+
+        int index = input.nextInt() - 1;
+        input.nextLine();
+
+        if (index < 0 || index >= jobCount) {
+            System.out.println("Invalid job number.");
+            return;
+        }
+
+        System.out.println("\nSelect Status:");
+        System.out.println("1. Pending");
+        System.out.println("2. In Progress");
+        System.out.println("3. Completed");
+
+        System.out.print("Enter choice: ");
+        int choice = input.nextInt();
+        input.nextLine(); // clear newline
+
+        switch (choice) {
+            case 1:
+                statuses[index] = "Pending";
+                break;
+            case 2:
+                statuses[index] = "In Progress";
+                break;
+            case 3:
+                statuses[index] = "Completed";
+                break;
+            default:
+                System.out.println("Invalid status.");
                 return;
-            }
+        }
 
-            System.out.println("\nAvailable Jobs:");
-
-            for (int i = 0; i < jobCount; i++) {
-                System.out.println((i + 1) + ". " + titles[i] + " (" + statuses[i] + ")");
-            }
-
-
-            System.out.print("Enter job number: ");
-
-            int index = input.nextInt() - 1;
-            input.nextLine();
-
-            if (index < 0 || index >= jobCount) {
-                System.out.println("Invalid job number.");
-                return;
-            }
-
-            System.out.println("\nSelect Status:");
-            System.out.println("1. Pending");
-            System.out.println("2. In Progress");
-            System.out.println("3. Completed");
-
-            System.out.print("Enter choice: ");
-            int choice = input.nextInt();
-            input.nextLine(); // clear newline
-
-            switch (choice) {
-                case 1:
-                    statuses[index] = "Pending";
-                    break;
-                case 2:
-                    statuses[index] = "In Progress";
-                    break;
-                case 3:
-                    statuses[index] = "Completed";
-                    break;
-                default:
-                   System.out.println("Invalid status.");
-                   return;
-            }
-
-            System.out.println("Job status updated successfully!");
+        saveJobs();
+        System.out.println("Job status updated successfully!");
 
     }
 
@@ -288,6 +351,8 @@ public class JobManager {
         descriptions[jobCount] = null;
         dates[jobCount] = null;
         statuses[jobCount] = null;
+
+        saveJobs();
 
         System.out.println("\nJob deleted successfully!");
         System.out.println("Deleted Job: " + deletedTitle);
