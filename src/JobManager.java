@@ -82,8 +82,7 @@ public class JobManager {
             for (int i = 0; i < jobCount; i++) {
                 writer.println(titles[i].replace(" | ", "-") + " | "
                         + descriptions[i].replace(" | ", "-") + " | "
-                        + dates[i].replace(" | ", "-") + " | "
-                        + statuses[i]);
+                        + dates[i].replace(" | ", "-") + " | " + statuses[i]);
             }
         }
         catch (IOException e) {
