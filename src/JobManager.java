@@ -110,11 +110,10 @@ public class JobManager {
             while (reader.hasNextLine() && jobCount < MAX) {
                 String[] parts = reader.nextLine().split("\\|");
 
-                if (parts.length == 4) {
-                    storeJob(parts[0], parts[1], parts[2], parts[3]);
-                }
+                storeJob(parts[0], parts[1], parts[2], parts[3]);
             }
         }
+
         catch (FileNotFoundException e) {
             System.out.println("\nError loading jobs!");
         }
