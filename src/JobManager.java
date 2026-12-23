@@ -1,39 +1,39 @@
-import java.util.Scanner;
-public class JobManager {
 
-    static Scanner input = new Scanner(System.in);
-    static String[] titles = new String[100];
-    static String[] descriptions = new String[100];
-    static String[] dates = new String[100];
-    static String[] statuses = new String[100];
-    static int jobCount = 0;
+                    import java.util.Scanner;
+                    public class JobManager {
 
-    // Don't do any change in class. Write code in your own assigned methods.
-    // If  you want any change ask me (Faizan) for the changing in class
+                        static Scanner input = new Scanner(System.in);
+                        static String[] titles = new String[100];
+                        static String[] descriptions = new String[100];
+                        static String[] dates = new String[100];
+                        static String[] statuses = new String[100];
+                        static int jobCount = 0;
 
-    public static void main (String[] args) {
-        int choice;
-        do {
+                        // Don't do any change in class. Write code in your own assigned methods.
+                        // If  you want any change ask me (Faizan) for the changing in class
 
-            while(true) {
-                showMenu();
-                try {
-                    System.out.print("\nEnter your choice: ");
-                    choice = Integer.parseInt(input.nextLine().trim());
-                    break;
-                } catch (Exception e) {
-                    System.out.println(e.getMessage());
-                    System.out.println("Please enter valid number");
-                }
-            }
+                        public static void main (String[] args) {
+                            int choice;
+                            do {
 
-            switch(choice) {
-                case 1:
-                    addJob();
-                    break;
+                                while(true) {
+                                    showMenu();
+                                    try {
+                                        System.out.print("\nEnter your choice: ");
+                                        choice = Integer.parseInt(input.nextLine().trim());
+                                        break;
+                                    } catch (Exception e) {
+                                        System.out.println(e.getMessage());
+                                        System.out.println("Please enter valid number");
+                                    }
+                                }
 
-                case 2:
-                    viewJobs();
+                                switch(choice) {
+                                    case 1:
+                                        addJob();
+                                        break;
+                                        case  2:
+                                        viewJobs();
                     break;
 
                 case 3:
@@ -127,9 +127,9 @@ public class JobManager {
                 System.out.println("No jobs available!");
                 return;
             }
-            else{
+
                 System.out.println("\n==== VIEW ALL JOBS ====");
-            }
+
             for (int i = 0; i < jobCount; i++) {
 
                 System.out.println("\nJob " + (i + 1));
